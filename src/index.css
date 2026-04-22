@@ -1,0 +1,331 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap');
+
+@import "tailwindcss";
+
+:root {
+    /* Wedding Blue Palette Integration based on reference image */
+    --color-primary: #93b2f8;
+    /* Soft watercolor blue */
+    --color-primary-dark: #0a1680;
+    /* Deep elegant blue for buttons and titles */
+    --color-secondary: #e5f0fa;
+    /* Very light blue secondary elements */
+    --color-accent: #a2d2ff;
+    /* Soft greyish blue */
+    --color-background: #fcfdff;
+    /* Clean light background */
+
+    --color-text: #0a1680;
+    /* Deep elegant blue for main text */
+    --color-text-light: #5879a2;
+    /* Soft muted slate */
+
+    --font-heading: 'Great Vibes', cursive;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Montserrat', sans-serif;
+
+    /* Mobile-first fluid typography base */
+    --text-base: 16px;
+    --text-scale-ratio: 1.2;
+}
+
+.font-script {
+    font-family: var(--font-heading);
+}
+
+.font-serif {
+    font-family: var(--font-serif);
+}
+
+.font-sans {
+    font-family: var(--font-sans);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #fcfdff;
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-align: center;
+    overflow-x: hidden;
+    font-size: var(--text-base);
+    line-height: 1.6;
+}
+
+/* Animations */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: opacity, transform;
+}
+
+.fade-in-section.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gradient-mask {
+    mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+
+.btn-primary {
+    background-color: var(--color-primary-dark);
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(88, 121, 162, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-text);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(44, 62, 69, 0.2);
+}
+
+/* Base structural classes */
+.section-full {
+    min-height: 100vh;
+    min-height: 100svh;
+    /* Modern mobile viewport unit */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Typography Scales (Mobile First) */
+h1,
+.h1 {
+    font-size: clamp(3.5rem, 10vw, 6rem);
+    line-height: 1.1;
+}
+
+h2,
+.h2 {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    line-height: 1.2;
+}
+
+h3,
+.h3 {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    line-height: 1.3;
+}
+
+p {
+    font-size: clamp(1rem, 3vw, 1.125rem);
+}
+
+/* Nanobanana Icon Animation */
+@keyframes floatBob {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(15px) rotate(2deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+.animate-float-bob {
+    animation: floatBob 3s ease-in-out infinite;
+}
+
+@keyframes drawPath {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.path-draw {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawPath 3s ease-out forwards;
+}
+
+/* ========================================
+   Floral Canvas + Couple Gallery Styles
+   ======================================== */
+
+/* Petal bloom entrance animation */
+@keyframes petalBloom {
+    0% {
+        transform: scale(0.1) rotate(-20deg);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.08) rotate(4deg);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* Stem grow reveal via clip-path */
+@keyframes stemGrow {
+    from {
+        clip-path: inset(100% 0 0 0);
+    }
+
+    to {
+        clip-path: inset(0% 0 0 0);
+    }
+}
+
+/* Left-to-right sketch reveal */
+@keyframes sketchReveal {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0% 0 0);
+    }
+}
+
+/* Soft organic fade in with blur */
+@keyframes organicFadeIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(20px);
+        filter: blur(8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Chroma hover shift on flowers */
+@keyframes chromaFloat {
+
+    0%,
+    100% {
+        filter: hue-rotate(0deg) saturate(0.8);
+    }
+
+    50% {
+        filter: hue-rotate(20deg) saturate(1.0);
+    }
+}
+
+/* Couple gallery photo cards */
+.couple-photo-card {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.couple-photo-card.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Photo card inner layout becomes column on mobile */
+@media (max-width: 600px) {
+    .photo-card-inner {
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    .photo-card-text {
+        text-align: center !important;
+    }
+
+    .couple-photo-card {
+        align-items: center !important;
+    }
+}
+
+/* ════════════════════════════════════════
+   Máscaras de Imagen (Directrices CSS)
+   ════════════════════════════════════════ */
+.mask-organic-1 {
+    mask-image: url('/assets/masks/acuarela.svg');
+    -webkit-mask-image: url('/assets/masks/acuarela.svg');
+    mask-size: 100% 100%;
+    -webkit-mask-size: 100% 100%;
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.mask-organic-2 {
+    mask-image: url('/assets/masks/papel_rasgado.svg');
+    -webkit-mask-image: url('/assets/masks/papel_rasgado.svg');
+    mask-size: 100% 100%;
+    -webkit-mask-size: 100% 100%;
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.mask-geometric-arch {
+    clip-path: ellipse(150% 100% at 50% 100%);
+}
+
+.mask-geometric-oval {
+    clip-path: ellipse(150% 45% at 50% 50%);
+}
+
+.mask-gradient {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+.gallery-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover !important;
+}
+
+.floral-accompaniment {
+    position: absolute;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+/* Enmascaramiento sutil para los arreglos florales de MainInvitation */
+.floral-mask-tl {
+    mask-image: radial-gradient(circle at top left, black 40%, transparent 95%);
+    -webkit-mask-image: radial-gradient(circle at top left, black 40%, transparent 95%);
+}
+
+.floral-mask-tr {
+    mask-image: radial-gradient(circle at top right, black 40%, transparent 95%);
+    -webkit-mask-image: radial-gradient(circle at top right, black 40%, transparent 95%);
+}
+
+.floral-mask-b {
+    mask-image: linear-gradient(to top, black 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, black 30%, transparent 100%);
+}
+
+.floral-mask-center {
+    mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
