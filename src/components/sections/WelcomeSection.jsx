@@ -18,6 +18,9 @@ export default function WelcomeSection({ config }) {
                 <p className="text-[var(--color-primary-dark)] font-serif text-2xl md:text-3xl leading-relaxed mb-6 italic opacity-95 px-4 font-medium">
                     "{config.welcomeMessage}"
                 </p>
+                <p className="text-[var(--color-primary-dark)] font-serif text-base md:text-lg leading-relaxed mb-4 italic opacity-80 px-6">
+                    "El que halla esposa halla el bien, y alcanza la benevolencia de Jehová."
+                </p>
                 <div className="text-[var(--color-primary-dark)] mb-6 font-sans text-xs uppercase tracking-[0.3em] opacity-75 font-bold">
                     Proverbios 18:22
                 </div>
@@ -41,7 +44,8 @@ export default function WelcomeSection({ config }) {
                     <img
                         src="/assets/illustrations/floral_photo_bottom.png"
                         alt="Arreglo Floral"
-                        className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[15%] w-[110%] sm:w-[90%] max-w-[650px] z-30 drop-shadow-md pointer-events-none"
+                        className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[15%] z-30 drop-shadow-md pointer-events-none"
+                        style={{ width: '100vw', maxWidth: 'none' }}
                     />
                 </div>
 

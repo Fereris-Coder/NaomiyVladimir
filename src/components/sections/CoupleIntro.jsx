@@ -23,23 +23,19 @@ export default function CoupleIntro({ config }) {
                 </h1>
 
                 <p className="font-serif text-[var(--color-text-light)] text-lg md:text-xl mb-6 md:mb-8 leading-relaxed mt-4">
-                    Toman la decisión de unirse para celebrar su amor con el sagrado sacramento del matrimonio.
+                    Hemos decidido unirnos para celebrar nuestro amor con el sagrado sacramento del matrimonio.
                 </p>
 
                 {/* Spacer before date */}
                 <div className="h-6 md:h-10 w-full flex-shrink-0"></div>
 
-                {/* Date Layout */}
-                <div className="flex items-center justify-center gap-6 mb-24 text-[var(--color-primary-dark)]">
-                    <div className="text-center w-20">
-                        <div className="font-serif text-lg md:text-xl font-bold uppercase tracking-widest">Agosto</div>
-                    </div>
-                    <div className="text-6xl sm:text-7xl font-serif leading-none border-x px-6 border-[var(--color-primary)] font-medium">
-                        22
-                    </div>
-                    <div className="text-center w-20">
-                        <div className="font-serif text-xl md:text-2xl font-bold tracking-widest">2026</div>
-                    </div>
+                {/* Date Layout — Uniformidad Absoluta (Lining nums + Mismo tracking y peso) */}
+                <div className="flex items-center justify-center gap-4 mb-24 text-[var(--color-primary-dark)] whitespace-nowrap w-full mx-auto font-serif font-medium uppercase tracking-[0.15em] lining-nums" style={{ fontSize: 'clamp(1.2rem, 3.5vw, 1.8rem)' }}>
+                    <span>AGOSTO</span>
+                    <span className="opacity-40 font-light">·</span>
+                    <span>22</span>
+                    <span className="opacity-40 font-light">·</span>
+                    <span>2026</span>
                 </div>
 
                 <CountdownSection config={config} />
