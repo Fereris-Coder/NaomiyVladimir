@@ -18,19 +18,13 @@ export default function WelcomeSection({ config }) {
                 <p className="text-[var(--color-primary-dark)] font-serif text-2xl md:text-3xl leading-relaxed mb-6 italic opacity-95 px-4 font-medium">
                     "{config.welcomeMessage}"
                 </p>
-                <p className="text-[var(--color-primary-dark)] font-serif text-base md:text-lg leading-relaxed mb-4 italic opacity-80 px-6">
-                    "El que halla esposa halla el bien, y alcanza la benevolencia de Jehová."
-                </p>
-                <div className="text-[var(--color-primary-dark)] mb-6 font-sans text-xs uppercase tracking-[0.3em] opacity-75 font-bold">
-                    Proverbios 18:22
-                </div>
             </div>
 
             {/* Spacer before photo */}
             <div className="h-0"></div>
 
             {/* ── Foto con marco floral reutilizable ── */}
-            <div className="w-full relative z-10 fade-in-section -mt-[20%]">
+            <div className="w-full relative z-10 fade-in-section -mt-[20%] flex flex-col items-center">
 
                 <div className="relative w-full">
                     <FloralPhotoFrame
@@ -39,30 +33,35 @@ export default function WelcomeSection({ config }) {
                         aspectRatio="h-auto"
                         objectPosition="object-center"
                     />
-
-                    {/* Arreglo Floral Horizontal inferior *cubriendo* la foto desde adentro */}
-                    <img
-                        src="/assets/illustrations/floral_photo_bottom.png"
-                        alt="Arreglo Floral"
-                        className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[15%] z-30 drop-shadow-md pointer-events-none"
-                        style={{ width: '100vw', maxWidth: 'none' }}
-                    />
+                </div>
+                
+                {/* Arreglo Floral Horizontal inferior (Espaciador fijo, imagen anclada al fondo para ignorar el padding transparente superior) */}
+                <div className="relative w-full h-[120px] md:hidden z-30 pointer-events-none -mt-16">
+                    <img src="/assets/illustrations/floral_photo_bottom.png" alt="Floral" className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[120vw] max-w-none drop-shadow-md" />
                 </div>
 
-                {/* Texto tipo light serif miniatura forzado con CSS nativo */}
-                <div className="w-full relative z-40 flex justify-center -mt-8 md:-mt-12 mb-40 md:mb-48 px-4">
+                {/* Texto principal NOS CASAMOS */}
+                <div className="w-full relative z-40 flex justify-center mt-4 mb-24 md:mb-32 px-4">
                     <h1
                         className="text-[var(--color-primary-dark)] uppercase font-serif drop-shadow-sm whitespace-nowrap text-center"
                         style={{
                             fontWeight: 300,
-                            letterSpacing: '0.4em',
-                            fontSize: 'clamp(22px, 5vw, 30px)',
+                            letterSpacing: '0.35em',
+                            fontSize: 'clamp(32px, 7vw, 48px)',
                             lineHeight: '1.2'
                         }}
                     >
                         Nos Casamos
                     </h1>
                 </div>
+                
+                {/* ── ARREGLO FLORAL: DERECHO (Solo Desktop) ── */}
+                <img 
+                    src="/assets/illustrations/floral_bottom_right.png" 
+                    alt="Decoración Esquina Derecha" 
+                    className="hidden md:block absolute w-[40vw] md:w-[25vw] max-w-[350px] opacity-60 pointer-events-none drop-shadow-sm -z-10" 
+                    style={{ bottom: '-150px', right: 'calc(max(0px, 50vw - 720px))' }}
+                />
             </div>
         </div>
     );

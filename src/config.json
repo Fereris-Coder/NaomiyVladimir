@@ -59,39 +59,39 @@
     },
     "agenda": [
         {
-            "time": "16:30",
-            "title": "Llegada de Invitados",
-            "desc": "Recepción con bienvenida y aperitivos",
+            "time": "10:30",
+            "title": "Llegada de los invitados",
+            "desc": "",
             "icon": "/assets/illustrations/icon_reception.png"
         },
         {
-            "time": "17:00",
+            "time": "10:45",
             "title": "Ceremonia",
-            "desc": "El momento más especial del día",
+            "desc": "",
             "icon": "/assets/illustrations/icon_ceremony.png"
         },
         {
-            "time": "18:00",
-            "title": "Cóctel de Bienvenida",
-            "desc": "Brindis y aperitivos en los jardines",
+            "time": "13:00",
+            "title": "Coctel de bienvenida",
+            "desc": "",
             "icon": "🥂"
         },
         {
-            "time": "20:00",
-            "title": "Cena de Gala",
-            "desc": "Exquisito menú en el salón principal",
+            "time": "14:30",
+            "title": "Cena de gala",
+            "desc": "",
             "icon": "/assets/illustrations/icon_dinner.png"
         },
         {
-            "time": "22:00",
-            "title": "Baile & Fiesta",
-            "desc": "¡Que empiece la celebración!",
+            "time": "16:30",
+            "title": "Baile y fiesta",
+            "desc": "",
             "icon": "/assets/illustrations/icon_party.png"
         },
         {
-            "time": "01:00",
-            "title": "Brindis Final",
-            "desc": "Despedida con amor y gratitud",
+            "time": "21:00",
+            "title": "Brindis final",
+            "desc": "",
             "icon": "🌙"
         }
     ],

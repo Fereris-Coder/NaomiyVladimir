@@ -55,6 +55,13 @@ body {
     line-height: 1.6;
 }
 
+/* Escala adaptativa en desktop para que el texto crezca proporcionalmente con los arreglos florales */
+@media (min-width: 768px) {
+    html {
+        font-size: clamp(16px, 1.8vw, 24px);
+    }
+}
+
 /* Animations */
 .fade-in-section {
     opacity: 0;
