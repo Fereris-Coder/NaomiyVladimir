@@ -1,0 +1,104 @@
+{
+    "welcomeMessage": "Unimos nuestros caminos para emprender el viaje más hermoso de nuestras vidas...",
+    "couple": {
+        "person1": "Naomi",
+        "person2": "Vladimir",
+        "date": "2026-08-22",
+        "dateDisplay": "22 de agosto del 2026",
+        "time": "11:00",
+        "location": "Catedral y Recepción",
+        "hashtag": "#NaomiYVladimir"
+    },
+    "bankDetails": {
+        "accountName": "Naomi & Vladimir",
+        "iban": "IT12 3456 7890 1234 5678 9012",
+        "bankName": "Banco de Agrate"
+    },
+    "symbolicGifts": [
+        {
+            "id": 1,
+            "name": "Cena Romántica en la Luna de Miel",
+            "price": "100€",
+            "value": 100,
+            "icon": "🍽️"
+        },
+        {
+            "id": 2,
+            "name": "Noche de Hotel",
+            "price": "200€",
+            "value": 200,
+            "icon": "🏨"
+        },
+        {
+            "id": 3,
+            "name": "Vuelo de Ida",
+            "price": "500€",
+            "value": 500,
+            "icon": "✈️"
+        },
+        {
+            "id": 4,
+            "name": "Masaje para Dos",
+            "price": "150€",
+            "value": 150,
+            "icon": "💆"
+        },
+        {
+            "id": 5,
+            "name": "Aventura Sorpresa",
+            "price": "300€",
+            "value": 300,
+            "icon": "🗺️"
+        }
+    ],
+    "links": {
+        "rsvpForm": "https://forms.google.com/your-form-id-here",
+        "spotifyPlaylist": "https://open.spotify.com/embed/playlist/37i9dQZF1DWUpdIqMMyOSh?utm_source=generator&theme=0",
+        "catedralMap": "https://www.google.com/maps/place/Catedral+Cat%C3%B3lica+de+Latacunga+-+Parroquia+Eclesi%C3%A1stica+San+Vicente+M%C3%A1rtir/@-0.9343517,-78.6150364,17z/data=!3m1!4b1!4m6!3m5!1s0x91d4615bd52115d3:0xd4d4d49916adcac4!8m2!3d-0.9343517!4d-78.6150364!16s%2Fg%2F11fwxk767_!18m1!1e1?entry=ttu&g_ep=EgoyMDI2MDMwOC4wIKXMDSoASAFQAw%3D%3D",
+        "recepcionMap": "https://www.google.com/maps?q=Quinta+para+Eventos+-+El+Molle,+Sector,+Latacunga+050150&ftid=0x91d463e7a82ea1f7:0x67234ccb45d44f5e&entry=gps&shh=CAE&lucs=,94297699,94284484,94231188,94280568,47071704,94218641,94282134,94286869&g_ep=CAISEjI2LjA5LjUuODc0MjI2MzI1MBgAIIgnKkgsOTQyOTc2OTksOTQyODQ0ODQsOTQyMzExODgsOTQyODA1NjgsNDcwNzE3MDQsOTQyMTg2NDEsOTQyODIxMzQsOTQyODY4NjlCAkVD&skid=5b7848a1-6acc-4567-8859-51d251db5ae7&g_st=iw"
+    },
+    "agenda": [
+        {
+            "time": "10:30",
+            "title": "Llegada de los invitados",
+            "desc": "",
+            "icon": "/assets/illustrations/icon_reception.png"
+        },
+        {
+            "time": "10:45",
+            "title": "Ceremonia",
+            "desc": "",
+            "icon": "/assets/illustrations/icon_ceremony.png"
+        },
+        {
+            "time": "13:00",
+            "title": "Coctel de bienvenida",
+            "desc": "",
+            "icon": "🥂"
+        },
+        {
+            "time": "14:30",
+            "title": "Cena de gala",
+            "desc": "",
+            "icon": "/assets/illustrations/icon_dinner.png"
+        },
+        {
+            "time": "16:30",
+            "title": "Baile y fiesta",
+            "desc": "",
+            "icon": "/assets/illustrations/icon_party.png"
+        },
+        {
+            "time": "21:00",
+            "title": "Brindis final",
+            "desc": "",
+            "icon": "🌙"
+        }
+    ],
+    "couplePhotos": [
+        "/styleGuide/photo1.jpg",
+        "/styleGuide/photo2.jpg",
+        "/styleGuide/photo3.jpg",
+        "/styleGuide/photo4.jpg"
+    ]
+}

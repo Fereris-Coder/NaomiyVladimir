@@ -1,0 +1,7 @@
+<svg viewBox="0 0 1000 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <filter id="watercolor">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise" />
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="30" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+  <path d="M -50 40 Q 250 -10, 500 30 T 1050 40 L 1050 560 Q 750 610, 500 570 T -50 560 Z" fill="black" filter="url(#watercolor)" />
+</svg>
