@@ -8,6 +8,7 @@ export default function LocationSection({ config }) {
             <img 
                 src="/assets/illustrations/floral_top_left.png" 
                 alt="Decoración Esquina Superior" 
+                loading="lazy"
                 className="hidden md:block absolute w-[40vw] md:w-[25vw] max-w-[350px] opacity-60 pointer-events-none drop-shadow-sm -z-10" 
                 style={{ top: '-75px', left: 'calc(max(0px, 50vw - 720px))', transform: 'scale(1) rotate(0deg)' }}
             />

@@ -10,9 +10,13 @@
         "hashtag": "#NaomiYVladimir"
     },
     "bankDetails": {
-        "accountName": "Naomi & Vladimir",
-        "iban": "IT12 3456 7890 1234 5678 9012",
-        "bankName": "Banco de Agrate"
+        "bankName": "Produbanco",
+        "accountType": "CUENTA DIGITAL",
+        "accountNumber": "20005372796",
+        "accountName": "VLADIMIR ALEJANDRO GUAMANZARA",
+        "idNumber": "1721782538",
+        "email": "gvladimir42@gmail.com",
+        "phone": "0998415170"
     },
     "symbolicGifts": [
         {

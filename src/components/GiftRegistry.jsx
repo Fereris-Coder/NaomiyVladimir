@@ -32,7 +32,7 @@ export default function GiftRegistry({ config }) {
     const [copied, setCopied] = useState(false);
 
     const handleCopy = () => {
-        navigator.clipboard.writeText(config.bankDetails.iban);
+        navigator.clipboard.writeText(config.bankDetails.accountNumber);
         setCopied(true);
         setTimeout(() => setCopied(false), 2200);
     };
@@ -118,13 +118,6 @@ export default function GiftRegistry({ config }) {
                             color: 'var(--color-text)',
                             marginBottom: '0.3rem',
                         }}>Transferencia Directa</h3>
-                        <p style={{
-                            fontFamily: 'var(--font-sans)',
-                            fontSize: '0.85rem',
-                            color: 'var(--color-text-light)',
-                            marginBottom: '1.6rem',
-                        }}>{config.bankDetails.accountName}</p>
-
                         <div style={{
                             background: 'var(--color-background)',
                             border: '1.5px dashed var(--color-accent)',
@@ -133,37 +126,40 @@ export default function GiftRegistry({ config }) {
                             marginBottom: '1.4rem',
                             textAlign: 'left',
                         }}>
-                            <p style={{
-                                fontFamily: 'var(--font-sans)',
-                                fontSize: '0.55rem',
-                                letterSpacing: '0.2em',
-                                textTransform: 'uppercase',
-                                color: 'var(--color-text-light)',
-                                marginBottom: '0.3rem',
-                                opacity: 0.7,
-                            }}>IBAN</p>
-                            <p style={{
-                                fontFamily: 'monospace',
-                                fontSize: 'clamp(0.8rem,2.5vw,1rem)',
-                                letterSpacing: '0.08em',
-                                color: 'var(--color-text)',
-                                wordBreak: 'break-all',
-                            }}>{config.bankDetails.iban}</p>
+                            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.85rem', fontWeight: 600, color: 'var(--color-text)', marginBottom: '0.3rem' }}>
+                                {config.bankDetails.bankName}
+                            </p>
+                            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', color: 'var(--color-text-light)', marginBottom: '0.6rem' }}>
+                                Tipo: {config.bankDetails.accountType}
+                            </p>
+                            
+                            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.55rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--color-text-light)', marginBottom: '0.3rem', opacity: 0.7 }}>
+                                NÚMERO DE CUENTA
+                            </p>
+                            <p style={{ fontFamily: 'monospace', fontSize: 'clamp(1rem,3vw,1.2rem)', letterSpacing: '0.08em', color: 'var(--color-text)', wordBreak: 'break-all', marginBottom: '0.8rem' }}>
+                                {config.bankDetails.accountNumber}
+                            </p>
+
+                            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', color: 'var(--color-text-light)', marginBottom: '0.2rem' }}>
+                                Nombre: {config.bankDetails.accountName}
+                            </p>
+                            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', color: 'var(--color-text-light)', marginBottom: '0.2rem' }}>
+                                CI: {config.bankDetails.idNumber}
+                            </p>
+                            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', color: 'var(--color-text-light)', marginBottom: '0.2rem' }}>
+                                Correo: {config.bankDetails.email}
+                            </p>
+                            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.75rem', color: 'var(--color-text-light)' }}>
+                                Celular: {config.bankDetails.phone}
+                            </p>
                         </div>
 
                         <button onClick={handleCopy} className="btn-primary" style={{
                             display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
                         }}>
                             {copied ? <CheckCircle2 size={18} /> : <Copy size={18} />}
-                            {copied ? '¡Copiado!' : 'Copiar IBAN'}
+                            {copied ? '¡Copiado!' : 'Copiar Cuenta'}
                         </button>
-                        <p style={{
-                            fontFamily: 'var(--font-sans)',
-                            fontSize: '0.75rem',
-                            color: 'var(--color-text-light)',
-                            marginTop: '1rem',
-                            opacity: 0.65,
-                        }}>{config.bankDetails.bankName}</p>
                     </div>
                 </div>
 
