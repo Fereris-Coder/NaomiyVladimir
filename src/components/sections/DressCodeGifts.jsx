@@ -1,6 +1,4 @@
 import React from 'react';
-import footerImg from '../../../fotos/Foto 3.png';
-import dressCodeImg from '../../../styleGuide/weedingColoPalete.jpeg';
 
 /* ── Estilos Tipográficos Shared ── */
 const infoText = {
@@ -60,7 +58,7 @@ export default function DressCodeGifts({ config }) {
                         </div>
                         
                         <p className="text-center w-full" style={{ ...infoText, marginBottom: '1.5rem', padding: '0 5px', textTransform: 'none', textAlign: 'center' }}>
-                            <strong>Mujeres:</strong> vestidos tonos pasteles, nos reservamos el tono blanco y baby blue.
+                            Sugerimos vestidos tonos pasteles, nos reservamos el tono blanco y baby blue.
                         </p>
                         <p className="text-center w-full" style={{ ...infoText, marginBottom: '2rem', textTransform: 'none', textAlign: 'center' }}>
                             <strong>Caballeros:</strong> traje formal.
@@ -69,7 +67,7 @@ export default function DressCodeGifts({ config }) {
                         {/* Imagen de sugerencia de colores */}
                         <div className="w-full max-w-[280px] mx-auto overflow-hidden rounded-md shadow-sm border border-[var(--color-primary)]/10 mt-auto">
                             <img 
-                                src={dressCodeImg} 
+                                src="/assets/illustrations/weedingColoPalete.jpeg" 
                                 alt="Guía de colores de vestimenta" 
                                 className="w-full h-auto object-cover" 
                             />
@@ -163,12 +161,12 @@ export default function DressCodeGifts({ config }) {
 
             {/* Contenedor Fotografía Despedida */}
             <div className="relative w-full flex flex-col items-center justify-center overflow-hidden pb-0">
-                {/* ── ARREGLO FLORAL FINAL (Solo en móvil) ── */}
-                <div className="md:hidden absolute bottom-[-10px] left-1/2 -translate-x-1/2 w-[120vw] z-20 pointer-events-none">
+                {/* ── ARREGLO FLORAL FINAL ── */}
+                <div className="absolute -bottom-6 -right-6 z-20 pointer-events-none">
                     <img 
-                        src="/assets/illustrations/floral_photo_bottom.png" 
+                        src="/assets/illustrations/floral_top_left.png" 
                         alt="Pie de página floral" 
-                        className="w-full h-auto opacity-90 drop-shadow-sm" 
+                        className="w-64 md:w-[25vw] md:max-w-[350px] opacity-90 drop-shadow-sm rotate-180" 
                     />
                 </div>
 
@@ -181,7 +179,7 @@ export default function DressCodeGifts({ config }) {
                 />
 
                 <img
-                    src={footerImg}
+                    src="/assets/illustrations/foto3.png"
                     alt="Despedida Naomi y Vladimir"
                     className="relative z-10 w-full h-auto object-cover opacity-100 block max-w-lg mx-auto"
                 />

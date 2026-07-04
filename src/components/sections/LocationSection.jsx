@@ -3,20 +3,17 @@ import { CountdownSection } from '../Multimedia';
 
 export default function LocationSection({ config }) {
     return (
-        <div id="location" className="relative z-10 w-full flex flex-col items-center pt-24 md:pt-40 pb-24 md:pb-48 overflow-visible">
+        <div id="location" className="relative z-10 w-full flex flex-col items-center pt-8 md:pt-12 pb-24 md:pb-48 overflow-visible">
             {/* ── ARREGLO FLORAL: INICIO SUPERIOR IZQUIERDO (Solo Desktop) ── */}
             <img 
                 src="/assets/illustrations/floral_top_left.png" 
-                alt="Decoración Esquina Superior" 
-                loading="lazy"
+                alt="Decoración Esquina Izquierda" 
                 className="hidden md:block absolute w-[40vw] md:w-[25vw] max-w-[350px] opacity-60 pointer-events-none drop-shadow-sm -z-10" 
-                style={{ top: '-75px', left: 'calc(max(0px, 50vw - 720px))', transform: 'scale(1) rotate(0deg)' }}
+                style={{ top: '-100px', left: 'calc(max(0px, 50vw - 720px))' }}
             />
 
-            {/* ── FECHA Y CONTADOR (Separados de los nombres) ── */}
-            <div className="w-full flex flex-col items-center justify-center gap-16 md:gap-24 mb-32 md:mb-48 fade-in-section w-full px-4">
-                
-                {/* FECHA */}
+            {/* ── FECHA ── */}
+            <div className="w-full flex flex-col items-center justify-center mb-16 md:mb-24 mt-8 md:mt-12 fade-in-section px-4">
                 <div className="flex items-center justify-center gap-4 md:gap-8 text-[var(--color-primary-dark)] whitespace-nowrap font-serif font-medium uppercase tracking-[0.25em] md:tracking-[0.35em] lining-nums" style={{ fontSize: 'clamp(1.5rem, 4vw, 2.5rem)' }}>
                     <span>AGOSTO</span>
                     <span className="opacity-30 font-light">·</span>
@@ -24,8 +21,10 @@ export default function LocationSection({ config }) {
                     <span className="opacity-30 font-light">·</span>
                     <span>2026</span>
                 </div>
+            </div>
 
-                {/* CONTADOR */}
+            {/* ── CONTADOR ── */}
+            <div className="w-full flex flex-col items-center justify-center mb-32 md:mb-48 fade-in-section px-4">
                 <div className="w-full md:w-auto flex-shrink-0">
                     <CountdownSection config={config} />
                 </div>
@@ -36,7 +35,6 @@ export default function LocationSection({ config }) {
 
                 {/* ── CEREMONIA ── */}
                 <div className="text-center px-4 flex flex-col items-center mb-0 w-full">
-                    <h3 className="font-serif font-bold text-[var(--color-primary-dark)] mb-3" style={{ fontSize: '1.1rem', letterSpacing: '0.1em' }}>{config.couple.time} HRS.</h3>
                     <h2 className="font-serif uppercase text-[var(--color-primary-dark)] mb-4 border-b border-[var(--color-primary)]/40 px-6 pb-2 inline-block font-semibold" style={{ fontSize: '1.4rem', letterSpacing: '0.35em' }}>CEREMONIA</h2>
                     <p className="font-sans text-[var(--color-text-light)] mb-4 uppercase font-semibold leading-loose" style={{ fontSize: '0.7rem', letterSpacing: '0.2em' }}>Catedral Católica de<br />Latacunga</p>
                     
@@ -67,7 +65,6 @@ export default function LocationSection({ config }) {
 
                 {/* ── RECEPCIÓN ── */}
                 <div className="text-center px-4 flex flex-col items-center mb-0 w-full">
-                    <h3 className="font-serif font-bold text-[var(--color-primary-dark)] mb-3" style={{ fontSize: '1.1rem', letterSpacing: '0.1em' }}>18:00 HRS.</h3>
                     <h2 className="font-serif uppercase text-[var(--color-primary-dark)] mb-4 border-b border-[var(--color-primary)]/40 px-6 pb-2 inline-block font-semibold" style={{ fontSize: '1.4rem', letterSpacing: '0.35em' }}>RECEPCIÓN</h2>
                     <p className="font-sans text-[var(--color-text-light)] mb-4 uppercase font-semibold leading-loose" style={{ fontSize: '0.7rem', letterSpacing: '0.2em' }}>Quinta para Eventos<br />El Molle</p>
                     

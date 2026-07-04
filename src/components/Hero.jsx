@@ -1,6 +1,5 @@
 import React from 'react';
-import heroImg from '../../fotos/novios fet 2.png';
-import foto2 from '../../fotos/foto 2.jpeg';
+// Imgs were moved to public/assets
 
 export default function Hero({ config }) {
     return (
@@ -29,7 +28,7 @@ export default function Hero({ config }) {
                 
                 {/* Monogram */}
                 <div className="mb-4 w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-[var(--color-secondary)] shadow-xl mx-auto flex-shrink-0 relative bg-white">
-                    <img src="/styleGuide/N&V_Monograma.jpeg" alt="Naomi & Vladimir Logo" className="w-full h-full object-cover" />
+                    <img src="/assets/illustrations/monograma.png" alt="Naomi & Vladimir Logo" className="w-full h-full object-cover" />
                 </div>
 
                 {/* Names */}

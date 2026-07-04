@@ -1,6 +1,4 @@
 import React from 'react';
-import heroImg from '../../../fotos/novios fet 2.png';
-import monogramImg from '../../../styleGuide/N&V_Monograma.png';
 import FloralPhotoFrame from '../FloralPhotoFrame';
 
 export default function WelcomeSection({ config }) {
@@ -10,7 +8,7 @@ export default function WelcomeSection({ config }) {
 
             {/* Monogram */}
             <div className="text-center fade-in-section mt-[60rem] md:mt-[68rem] mb-10 relative z-10">
-                <img src={monogramImg} alt="Monograma N&V" className="w-56 md:w-64 mx-auto drop-shadow-sm mb-4" />
+                <img src="/assets/illustrations/monograma.png" alt="Monograma N&V" className="w-56 md:w-64 mx-auto drop-shadow-sm mb-4" />
             </div>
 
             {/* Versículo & Quote */}
@@ -28,7 +26,7 @@ export default function WelcomeSection({ config }) {
 
                 <div className="relative w-full">
                     <FloralPhotoFrame
-                        src={heroImg}
+                        src="/assets/illustrations/novios.png"
                         alt="Novios"
                         aspectRatio="h-auto"
                         objectPosition="object-center"
