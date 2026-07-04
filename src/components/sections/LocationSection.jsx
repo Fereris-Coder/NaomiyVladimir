@@ -47,7 +47,7 @@ export default function LocationSection({ config }) {
                         rel="noopener noreferrer" 
                         className="group w-full max-w-[280px] overflow-hidden rounded-3xl mb-6 relative block cursor-pointer bg-transparent"
                     >
-                        <img src="/assets/illustrations/iglesia_nueva.jpg" alt="Iglesia de San Francisco" className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-700" />
+                        <img src="/assets/illustrations/iglesia_nueva.jpg?v=1" alt="Iglesia de San Francisco" className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-700" />
                         
                         {/* Overlay Multiply & Blur */}
                         <div className="absolute inset-0 bg-[var(--color-primary-dark)]/40 backdrop-blur-[3px] mix-blend-multiply opacity-0 group-hover:opacity-100 transition-all duration-500 z-10"></div>
@@ -78,7 +78,7 @@ export default function LocationSection({ config }) {
                         rel="noopener noreferrer" 
                         className="group w-full max-w-[280px] overflow-hidden rounded-3xl mb-6 relative block cursor-pointer bg-transparent"
                     >
-                        <img src="/assets/illustrations/recepcion_nueva.jpg" alt="Quinta para Eventos El Molle" className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-700" />
+                        <img src="/assets/illustrations/recepcion_nueva.jpg?v=1" alt="Quinta para Eventos El Molle" className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-700" />
                         
                         {/* Overlay Multiply & Blur */}
                         <div className="absolute inset-0 bg-[var(--color-primary-dark)]/40 backdrop-blur-[3px] mix-blend-multiply opacity-0 group-hover:opacity-100 transition-all duration-500 z-10"></div>

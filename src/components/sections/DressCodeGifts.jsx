@@ -99,12 +99,14 @@ export default function DressCodeGifts({ config }) {
                         </p>
 
                         {/* Datos bancarios */}
-                        <div className="bg-[var(--color-secondary)]/20 border border-[var(--color-primary)]/20 p-5 rounded-lg w-full max-w-[300px] text-center mt-auto">
-                            <p style={{ ...infoText, marginBottom: '0.4rem', fontSize: '0.75rem' }}>{config.bankDetails.accountName}</p>
-                            <p style={{ ...infoText, color: 'var(--color-text)', fontWeight: 700, marginBottom: '0.4rem', fontSize: '0.85rem', letterSpacing: '0.2em' }}>
-                                {config.bankDetails.iban}
+                        <div className="bg-[var(--color-secondary)]/20 border border-[var(--color-primary)]/20 p-5 rounded-lg w-full max-w-[300px] text-center mt-auto flex flex-col gap-1">
+                            <p style={{ ...infoText, fontSize: '0.85rem', fontWeight: 600 }}>{config.bankDetails.bankName}</p>
+                            <p style={{ ...infoText, fontSize: '0.7rem' }}>Tipo: {config.bankDetails.accountType}</p>
+                            <p style={{ ...infoText, color: 'var(--color-text)', fontWeight: 700, fontSize: '0.9rem', letterSpacing: '0.1em' }}>
+                                {config.bankDetails.accountNumber}
                             </p>
-                            <p style={{ ...infoText, fontSize: '0.75rem', opacity: 0.7 }}>BANCO {config.bankDetails.bankName}</p>
+                            <p style={{ ...infoText, fontSize: '0.65rem', marginTop: '0.2rem' }}>{config.bankDetails.accountName}</p>
+                            <p style={{ ...infoText, fontSize: '0.65rem' }}>CI: {config.bankDetails.idNumber}</p>
                         </div>
 
                         {/* Avión decorativo */}
@@ -143,7 +145,7 @@ export default function DressCodeGifts({ config }) {
                     
                     <div className="mt-2 w-full flex justify-center">
                         <a
-                            href={config.links.whatsapp || "https://wa.me/"}
+                            href={config.links.whatsapp || "https://wa.link/dcb2hm"}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center justify-center gap-2 text-[var(--color-primary-dark)] text-[0.7rem] md:text-[0.8rem] font-sans font-semibold tracking-[0.2em] uppercase hover:opacity-70 transition-opacity"
