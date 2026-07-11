@@ -123,8 +123,14 @@ export default function DressCodeGifts({ config }) {
                 </div>
             </div> {/* <-- Cierra el contenedor max-w-5xl --> */}
 
-            {/* ── 3. RSVP (FORMULARIO DRIVE) - CENTRADO AL FINAL ── */}
-            <div className="relative w-full flex flex-col items-center justify-center" style={{ marginTop: 'clamp(100px, 15vw, 150px)' }}>
+            {/* ── MENSAJE EXCLUSIVO PARA ADULTOS (Independiente) ── */}
+            <div className="w-full flex justify-center fade-in-section px-4" style={{ marginTop: 'clamp(50px, 8vw, 80px)', marginBottom: 'clamp(50px, 8vw, 80px)' }}>
+                <p className="text-center w-full max-w-xl mx-auto" style={{ ...infoText, fontSize: '0.78rem', color: 'var(--color-text-light)', lineHeight: '1.8', fontWeight: 'bold' }}>
+                    Debido a la naturaleza de nuestro evento y las restricciones del lugar, hemos decidido celebrar una velada exclusiva para adultos, sin niños. Gracias por su comprensión.
+                </p>
+            </div>
+
+            <div className="relative w-full flex flex-col items-center justify-center">
                 
                 {/* ── ARREGLO FLORAL: DERECHO (Solo Desktop) ── */}
                 <img 

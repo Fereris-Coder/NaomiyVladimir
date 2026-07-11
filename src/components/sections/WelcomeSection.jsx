@@ -7,7 +7,7 @@ export default function WelcomeSection({ config }) {
 
 
             {/* Monogram */}
-            <div className="text-center fade-in-section mt-[60rem] md:mt-[68rem] mb-10 relative z-10">
+            <div className="text-center fade-in-section mt-12 md:mt-20 mb-10 relative z-10">
                 <img src="/assets/illustrations/monograma.png" alt="Monograma N&V" className="w-56 md:w-64 mx-auto drop-shadow-sm mb-4" />
             </div>
 

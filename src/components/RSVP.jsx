@@ -1,5 +1,6 @@
-import React from 'react';
-import { Send } from 'lucide-react';
+import React, { useState } from 'react';
+import { Send, CheckCircle } from 'lucide-react';
+import { supabase } from '../supabase';
 
 const LeafAccent = ({ side = 'right', color = '#7A9EAC', opacity = 0.22 }) => (
     <div style={{
@@ -20,7 +21,45 @@ const LeafAccent = ({ side = 'right', color = '#7A9EAC', opacity = 0.22 }) => (
     </div>
 );
 
-export default function RSVP({ config }) {
+export default function RSVP({ config, event }) {
+    // Si hay un evento en la base de datos, habilitamos el formulario directo
+    const [name, setName] = useState('');
+    const [confirmed, setConfirmed] = useState(true);
+    const [totalPasses, setTotalPasses] = useState(1);
+    const [foodPreferences, setFoodPreferences] = useState('');
+    const [wishesText, setWishesText] = useState('');
+    const [loading, setLoading] = useState(false);
+    const [submitted, setSubmitted] = useState(false);
+
+    const handleSubmitRSVP = async (e) => {
+        e.preventDefault();
+        if (!name) return;
+
+        setLoading(true);
+        try {
+            const { error } = await supabase
+                .from('guests')
+                .insert([
+                    {
+                        event_id: event.id,
+                        name: name,
+                        confirmed: confirmed,
+                        total_passes: totalPasses,
+                        food_preferences: foodPreferences,
+                        wishes_text: wishesText
+                    }
+                ]);
+
+            if (error) throw error;
+            setSubmitted(true);
+        } catch (err) {
+            console.error(err);
+            alert('Hubo un error al registrar tu confirmación. Intenta de nuevo.');
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
         <section style={{
             width: '100%',
@@ -85,51 +124,135 @@ export default function RSVP({ config }) {
                             pointerEvents: 'none',
                         }} />
 
-                        <div style={{
-                            width: 60, height: 60,
-                            borderRadius: '50%',
-                            background: 'rgba(122,158,172,0.18)',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            margin: '0 auto 1.5rem',
-                            fontSize: '1.8rem',
-                        }}>💌</div>
+                        {submitted ? (
+                            <div className="py-6 text-center">
+                                <CheckCircle className="w-16 h-16 text-emerald-600 mx-auto mb-4" />
+                                <h3 className="text-2xl font-bold text-[#2C4A5E] mb-2">¡Asistencia Registrada!</h3>
+                                <p className="text-gray-600 font-serif italic text-sm">
+                                    Muchas gracias por confirmar. Tus detalles han sido enviados a los anfitriones.
+                                </p>
+                            </div>
+                        ) : event ? (
+                            /* Formulario Directo en el MVP */
+                            <form onSubmit={handleSubmitRSVP} className="text-left space-y-4 max-w-sm mx-auto">
+                                <div>
+                                    <label className="block text-xs font-semibold text-[#2C4A5E] uppercase tracking-wider mb-1">Nombre Completo</label>
+                                    <input
+                                        type="text"
+                                        required
+                                        value={name}
+                                        onChange={(e) => setName(e.target.value)}
+                                        placeholder="Ej: Juan Pérez"
+                                        className="w-full px-4 py-2 text-sm rounded-xl border border-gray-300 bg-white/70 focus:outline-none focus:ring-1 focus:ring-[#7A9EAC] transition-all"
+                                    />
+                                </div>
 
-                        <h3 style={{
-                            fontFamily: 'var(--font-heading)',
-                            fontSize: 'clamp(2rem,6vw,3rem)',
-                            color: 'var(--color-primary-dark)',
-                            lineHeight: 1.05,
-                            marginBottom: '0.8rem',
-                        }}>¿Nos acompañas?</h3>
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label className="block text-xs font-semibold text-[#2C4A5E] uppercase tracking-wider mb-1">¿Asistirás?</label>
+                                        <select
+                                            value={confirmed ? 'true' : 'false'}
+                                            onChange={(e) => setConfirmed(e.target.value === 'true')}
+                                            className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 bg-white/70 focus:outline-none focus:ring-1 focus:ring-[#7A9EAC] transition-all"
+                                        >
+                                            <option value="true">Sí, asistiré</option>
+                                            <option value="false">No puedo asistir</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label className="block text-xs font-semibold text-[#2C4A5E] uppercase tracking-wider mb-1">Pases / Acompañantes</label>
+                                        <input
+                                            type="number"
+                                            min={1}
+                                            max={10}
+                                            value={totalPasses}
+                                            onChange={(e) => setTotalPasses(parseInt(e.target.value))}
+                                            className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 bg-white/70 focus:outline-none focus:ring-1 focus:ring-[#7A9EAC] transition-all"
+                                        />
+                                    </div>
+                                </div>
 
-                        <p style={{
-                            fontFamily: 'var(--font-serif)',
-                            fontSize: 'clamp(0.95rem,3vw,1.05rem)',
-                            color: 'var(--color-text-light)',
-                            fontStyle: 'italic',
-                            marginBottom: '2.2rem',
-                            opacity: 0.8,
-                            maxWidth: 360,
-                            margin: '0 auto 2.2rem',
-                        }}>
-                            Solo te pediremos tu nombre. La privacidad de nuestros invitados es nuestra prioridad.
-                        </p>
+                                <div>
+                                    <label className="block text-xs font-semibold text-[#2C4A5E] uppercase tracking-wider mb-1">Restricciones Alimentarias (Opcional)</label>
+                                    <input
+                                        type="text"
+                                        value={foodPreferences}
+                                        onChange={(e) => setFoodPreferences(e.target.value)}
+                                        placeholder="Ej: Vegetariano, alergia al maní"
+                                        className="w-full px-4 py-2 text-sm rounded-xl border border-gray-300 bg-white/70 focus:outline-none focus:ring-1 focus:ring-[#7A9EAC] transition-all"
+                                    />
+                                </div>
 
-                        <a
-                            href={config.links.rsvpForm}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-primary"
-                            style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                gap: '0.6rem',
-                            }}
-                        >
-                            Confirmar Asistencia
-                            <Send size={16} />
-                        </a>
+                                <div>
+                                    <label className="block text-xs font-semibold text-[#2C4A5E] uppercase tracking-wider mb-1">Un Mensaje Especial (Opcional)</label>
+                                    <textarea
+                                        rows={2}
+                                        value={wishesText}
+                                        onChange={(e) => setWishesText(e.target.value)}
+                                        placeholder="Felicidades a los novios..."
+                                        className="w-full px-4 py-2 text-sm rounded-xl border border-gray-300 bg-white/70 focus:outline-none focus:ring-1 focus:ring-[#7A9EAC] transition-all"
+                                    />
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    disabled={loading}
+                                    className="w-full mt-4 py-3 rounded-xl bg-[#2C4A5E] hover:bg-[#1E3342] text-white font-bold transition-all shadow-md flex items-center justify-center gap-2 text-sm"
+                                >
+                                    {loading ? 'Confirmando...' : 'Confirmar Asistencia'}
+                                    <Send size={14} />
+                                </button>
+                            </form>
+                        ) : (
+                            /* Enlace a Google Form tradicional (Fallback) */
+                            <div>
+                                <div style={{
+                                    width: 60, height: 60,
+                                    borderRadius: '50%',
+                                    background: 'rgba(122,158,172,0.18)',
+                                    display: 'flex', alignItems: 'center', justify: 'center',
+                                    margin: '0 auto 1.5rem',
+                                    fontSize: '1.8rem',
+                                }}>💌</div>
+
+                                <h3 style={{
+                                    fontFamily: 'var(--font-heading)',
+                                    fontSize: 'clamp(2rem,6vw,3rem)',
+                                    color: 'var(--color-primary-dark)',
+                                    lineHeight: 1.05,
+                                    marginBottom: '0.8rem',
+                                }}>¿Nos acompañas?</h3>
+
+                                <p style={{
+                                    fontFamily: 'var(--font-serif)',
+                                    fontSize: 'clamp(0.95rem,3vw,1.05rem)',
+                                    color: 'var(--color-text-light)',
+                                    fontStyle: 'italic',
+                                    marginBottom: '2.2rem',
+                                    opacity: 0.8,
+                                    maxWidth: 360,
+                                    margin: '0 auto 2.2rem',
+                                }}>
+                                    Solo te pediremos tu nombre. La privacidad de nuestros invitados es nuestra prioridad.
+                                </p>
+
+                                <a
+                                    href={config?.links?.rsvpForm || '#'}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="btn-primary"
+                                    style={{
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        gap: '0.6rem',
+                                    }}
+                                >
+                                    Confirmar Asistencia
+                                    <Send size={16} />
+                                </a>
+                            </div>
+                        )}
                     </div>
                 </div>
 
